@@ -23,8 +23,6 @@
 - Retrieval-Augmented Generation (RAG) & multi-agent workflows
 - Full-time opportunities in **Software Engineering** & **Conversational AI**
 
-### 💌 Featured Project
-- **[inventory-intelligence-engine](https://github.com/vipansi-22/inventory-intelligence-engine)** — Inventory tracking & analytics project *(update the link if your repo uses a different name)*
 
 ---
 

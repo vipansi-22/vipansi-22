@@ -1,31 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 90" width="800" height="90">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 110" width="800" height="110">
+  <defs>
+    <linearGradient id="furDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c4a27" />
+      <stop offset="55%" stop-color="#6b351b" />
+      <stop offset="100%" stop-color="#3d1d0e" />
+    </linearGradient>
+    <linearGradient id="furWarm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d88b4a" />
+      <stop offset="55%" stop-color="#b5672c" />
+      <stop offset="100%" stop-color="#7a3e17" />
+    </linearGradient>
+    <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e3c6" />
+      <stop offset="100%" stop-color="#d9b38c" />
+    </linearGradient>
+    <linearGradient id="acornCap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6e472b" />
+      <stop offset="100%" stop-color="#3b2312" />
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
   <style>
-    .runner {
-      animation: hopAcross 6s linear infinite;
+    .track {
+      animation: runTrack 7s linear infinite;
     }
-    @keyframes hopAcross {
-      0%   { transform: translate(0px, 12px); }
-      12%  { transform: translate(95px, -10px); }
-      25%  { transform: translate(190px, 12px); }
-      37%  { transform: translate(285px, -10px); }
-      50%  { transform: translate(380px, 12px); }
-      62%  { transform: translate(475px, -10px); }
-      75%  { transform: translate(570px, 12px); }
-      87%  { transform: translate(665px, -10px); }
-      100% { transform: translate(760px, 12px); }
+    .bodyHop {
+      animation: hopArc 0.55s ease-in-out infinite;
+    }
+    .shadowPulse {
+      animation: shadowScale 0.55s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tailWave {
+      animation: tailSway 0.55s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: 90% 88%;
+    }
+    .hindLeg {
+      animation: hindKick 0.55s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: 35% 20%;
+    }
+    .foreLeg {
+      animation: foreReach 0.55s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: 30% 20%;
+    }
+    @keyframes runTrack {
+      0%   { transform: translateX(-90px); }
+      100% { transform: translateX(830px); }
+    }
+    @keyframes hopArc {
+      0%, 100% { transform: translateY(8px) rotate(-2deg); }
+      45%      { transform: translateY(-14px) rotate(4deg); }
+    }
+    @keyframes shadowScale {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.9; }
+      45%      { transform: scaleX(0.65) scaleY(0.7); opacity: 0.45; }
+    }
+    @keyframes tailSway {
+      0%   { transform: rotate(-7deg); }
+      100% { transform: rotate(9deg); }
+    }
+    @keyframes hindKick {
+      0%   { transform: rotate(18deg); }
+      100% { transform: rotate(-22deg); }
+    }
+    @keyframes foreReach {
+      0%   { transform: rotate(-20deg); }
+      100% { transform: rotate(22deg); }
     }
   </style>
-  <line x1="10" y1="76" x2="790" y2="76" stroke="#30363d" stroke-width="2" stroke-dasharray="6 6" />
-  <g class="runner">
-    <path d="M18 52 C2 48, 0 24, 14 14 C24 7, 32 18, 26 34 C24 42, 24 48, 28 52 Z" fill="#c67d3b" />
-    <ellipse cx="36" cy="52" rx="14" ry="10" fill="#c67d3b" />
-    <ellipse cx="40" cy="55" rx="7" ry="5" fill="#f2d2a9" />
-    <circle cx="48" cy="39" r="9.5" fill="#c67d3b" />
-    <polygon points="42,32 44,21 49,30" fill="#c67d3b" />
-    <polygon points="50,31 54,22 56,33" fill="#a35e24" />
-    <circle cx="52" cy="37" r="2" fill="#111" />
-    <circle cx="58" cy="41" r="1.6" fill="#111" />
-    <ellipse cx="30" cy="63" rx="6" ry="3.5" fill="#8f4f1d" />
-    <ellipse cx="44" cy="62" rx="5" ry="3" fill="#8f4f1d" />
+
+  
+  <line x1="12" y1="96" x2="788" y2="96" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5 6" />
+
+  <g class="track">
+    
+    <ellipse class="shadowPulse" cx="56" cy="96" rx="28" ry="4.5" fill="url(#shadowGrad)" />
+
+    <g class="bodyHop">
+      
+      <path d="M36 68 C26 76, 18 82, 22 88 C26 91, 35 88, 42 78 Z" fill="url(#furDark)" />
+
+      
+      <g class="tailWave">
+        <path d="M35 64 C12 68, -6 46, 6 20 C16 0, 44 4, 48 28 C51 44, 45 58, 39 67 Z" fill="url(#furDark)" />
+        <path d="M34 62 C18 62, 6 44, 15 24 C23 9, 41 13, 44 33 C46 46, 41 56, 36 64 Z" fill="url(#furWarm)" />
+        
+        <path d="M22 20 C15 28, 15 42, 25 50" fill="none" stroke="#f0be86" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />
+        <path d="M31 15 C27 26, 29 40, 35 50" fill="none" stroke="#e39d5b" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+      </g>
+
+      
+      <path d="M34 64 C36 46, 54 40, 68 48 C76 53, 76 68, 66 76 C54 83, 38 80, 34 64 Z" fill="url(#furWarm)" />
+
+      
+      <path d="M56 50 C67 52, 72 62, 66 73 C59 78, 50 75, 51 64 C52 57, 53 53, 56 50 Z" fill="url(#bellyGrad)" />
+
+      
+      <g class="hindLeg">
+        <path d="M39 64 C30 72, 25 81, 31 87 C36 90, 45 84, 49 72 Z" fill="url(#furWarm)" />
+        <path d="M31 85 C26 87, 25 90, 32 90 C36 90, 37 87, 35 85 Z" fill="#3d1d0e" />
+      </g>
+
+      
+      <path d="M58 50 C60 37, 68 29, 78 31 C87 33, 91 41, 88 49 C85 56, 76 58, 66 56 Z" fill="url(#furWarm)" />
+
+      
+      <path d="M68 33 C67 21, 71 13, 75 15 C78 17, 77 27, 75 34 Z" fill="url(#furDark)" />
+
+      
+      <path d="M74 34 C75 20, 80 12, 84 15 C87 18, 84 29, 81 36 Z" fill="url(#furWarm)" />
+      <path d="M77 32 C78 23, 81 18, 83 20 C84 23, 82 29, 80 34 Z" fill="#e6b891" opacity="0.65" />
+
+      
+      <path d="M78 44 C85 43, 92 45, 93 49 C93 53, 86 55, 79 53 Z" fill="url(#bellyGrad)" opacity="0.75" />
+
+      
+      <circle cx="81" cy="40" r="3.4" fill="#140c08" />
+      <circle cx="82.1" cy="38.8" r="1.2" fill="#ffffff" />
+      <circle cx="79.9" cy="41.2" r="0.5" fill="#ffffff" opacity="0.6" />
+
+      
+      <ellipse cx="92.5" cy="47.5" rx="2.1" ry="1.5" fill="#140c08" />
+      <path d="M90 49.5 Q87 51.5 85 51" fill="none" stroke="#3d1d0e" stroke-width="0.9" stroke-linecap="round" />
+      <line x1="91" y1="47" x2="101" y2="44" stroke="#f5e6d3" stroke-width="0.7" opacity="0.7" />
+      <line x1="91" y1="48.5" x2="101" y2="49" stroke="#f5e6d3" stroke-width="0.7" opacity="0.7" />
+
+      
+      <g class="foreLeg">
+        <path d="M68 58 C75 60, 81 59, 84 56 C86 54, 83 51, 79 53 L67 54 Z" fill="url(#furWarm)" />
+        
+        <ellipse cx="88" cy="54" rx="4.5" ry="5.5" transform="rotate(-18 88 54)" fill="#a86d3b" />
+        <path d="M83 51 Q88 46 93 50 L91 53 Q88 50 84 52 Z" fill="url(#acornCap)" />
+        <line x1="88" y1="47" x2="89.5" y2="44" stroke="#3b2312" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+    </g>
   </g>
 </svg>
